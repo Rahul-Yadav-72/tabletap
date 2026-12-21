@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: tabletap
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tabletap
+    username: ${DB_USER:tabletap_user}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
