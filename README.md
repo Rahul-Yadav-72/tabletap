@@ -1,96 +1,157 @@
-\# 🍽️ TableTap
+# 🍽️ TableTap
 
+### Scan. Order. Enjoy.
 
+A QR-based restaurant ordering and management platform where customers can scan a QR code, explore the menu, place orders, and pay directly from their phones.
 
-> \*\*Scan. Order. Enjoy.\*\* QR-based restaurant ordering, kitchen display and management platform.
+Restaurants can manage orders, track kitchen activities, and handle multiple branches from one platform.
 
+![Java](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0-green)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-blue)
+![Status](https://img.shields.io/badge/Status-In_Development-yellow)
 
+---
 
-!\[Java](https://img.shields.io/badge/Java-21-orange)
+## 📌 About the Project
 
-!\[Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-green)
+**TableTap** is a smart restaurant management platform designed to make restaurant ordering faster and easier.
 
-!\[PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-blue)
+Here's how it works:
 
-!\[Status](https://img.shields.io/badge/status-in%20development-yellow)
+1. 📱 **Scan QR Code** – Customers scan the QR code placed on their table.
+2. 📖 **Explore Menu** – Browse available food and drinks.
+3. 🛒 **Place Order** – Select items and place an order from their phone.
+4. 💳 **Make Payment** – Pay online without waiting for a waiter.
+5. 👨‍🍳 **Kitchen Receives Order** – Kitchen staff receive orders in real time.
+6. 📊 **Manage Restaurant** – Restaurant owners manage orders, tables, menus, and branches.
 
+**Multi-Tenant SaaS:** Multiple restaurants can use the same platform while keeping their data separate and secure.
 
+---
 
-\## About
-
-TableTap lets restaurant customers scan a table QR code, browse the menu, order and pay from
-
-their phone, while the kitchen and waiters receive orders in real time. Built as a multi-tenant
-
-SaaS so many restaurants and branches can share one platform with isolated data.
-
-
-
-\## Tech Stack
+## 🛠️ Technology Stack
 
 | Layer | Technology |
-
 |---|---|
+| Backend | Java 21, Spring Boot 4 |
+| Security | Spring Security |
+| ORM | Spring Data JPA |
+| Database | PostgreSQL 18 |
+| Database Migration | Flyway |
+| API Documentation | Swagger / OpenAPI |
+| Frontend | React, Vite, TypeScript, Tailwind CSS (Planned) |
+| Real-Time Communication | WebSocket (STOMP) (Planned) |
+| Payment Gateway | Razorpay Test Mode (Planned) |
+| DevOps & Deployment | Docker, GitHub Actions, Vercel, Render, Neon (Planned) |
 
-| Backend | Java 21, Spring Boot 4, Spring Security, Spring Data JPA |
+---
 
-| Database | PostgreSQL 18, Flyway migrations |
+## 🚀 Getting Started
 
-| API Docs | springdoc OpenAPI (Swagger UI) |
+Follow these steps to run the backend project locally.
 
-| Frontend | React, Vite, TypeScript, Tailwind CSS (planned) |
+### Prerequisites
 
-| Real-time | WebSocket (STOMP) (planned) |
+Make sure you have installed:
 
-| Payments | Razorpay test mode (planned) |
+- Java JDK 21
+- PostgreSQL 18
+- Git
 
-| DevOps | Docker, GitHub Actions, Vercel, Render, Neon (planned) |
+### 1. Clone the Repository
 
+```bash
+git clone YOUR_REPOSITORY_URL
+cd TableTap
+```
 
+### 2. Create PostgreSQL Database
 
-\## Run locally
+Create a database named:
 
-1\. Install JDK 21 and PostgreSQL
+```sql
+CREATE DATABASE tabletap;
+```
 
-2\. Create DB user and database `tabletap`
+Create your database user and configure the required permissions.
 
-3\. Create `tabletap-backend/src/main/resources/application-local.yml` with your DB password
+### 3. Configure Database
 
-4\. Set `JAVA\_HOME` to JDK 21, then:
+Create the following file:
 
+`tabletap-backend/src/main/resources/application-local.yml`
 
+Add your database configuration:
 
+```yaml
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tabletap
+    username: your_db_username
+    password: your_db_password
+```
+
+### 4. Run the Spring Boot Application
+
+Set `JAVA_HOME` to JDK 21 and execute:
+
+```powershell
 cd tabletap-backend
 
-.\\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+```
 
+### 5. Open API Documentation
 
+Once the application starts, visit:
 
-5\. Open http://localhost:8080/swagger-ui.html
+**http://localhost:8080/swagger-ui.html**
 
+---
 
+## 📈 Development Progress
 
-\## Progress Log
+### Day 01 – Project Foundation
 
-\### Day 1: Foundation
+Completed:
 
-\- \[x] Spring Boot 4 + Java 21 project (modular monolith)
+- [x] Created Spring Boot 4 project with Java 21.
+- [x] Designed a Modular Monolith architecture.
+- [x] Configured PostgreSQL database.
+- [x] Integrated Flyway for database migrations.
+- [x] Created a standard `ApiResponse` wrapper.
+- [x] Added Swagger / OpenAPI documentation.
+- [x] Configured stateless Spring Security.
 
-\- \[x] PostgreSQL + Flyway versioned migrations
+Next Steps:
 
-\- \[x] Standard `ApiResponse` wrapper, Swagger/OpenAPI docs
+- [ ] Implement JWT Authentication.
+- [ ] Add Role-Based Access Control (RBAC).
 
-\- \[x] Stateless Spring Security base config
+---
 
-\- \[ ] JWT authentication + roles (next)
+## 🗺️ Project Roadmap
 
+The following features are planned for development:
 
+- [ ] User Authentication & Authorization
+- [ ] Restaurant & Branch Management
+- [ ] QR Code & Table Management
+- [ ] Menu Management
+- [ ] Online Food Ordering
+- [ ] Payment Integration
+- [ ] Real-Time Kitchen Display System
+- [ ] Invoice Generation
+- [ ] Restaurant Dashboard & Analytics
+- [ ] Inventory Management
+- [ ] AI-Based Sales Forecasting
+- [ ] Cloud Deployment
 
-\## Roadmap
+---
 
-Auth, QR and tables, menu, ordering, payments, kitchen display, invoices, dashboard,
+## 🎯 Project Goal
 
-inventory, AI forecasting, deployment.
+Build a complete, scalable, and production-ready restaurant management platform using modern Java and web technologies.
 
-
-
+**TableTap – Scan. Order. Enjoy.** 🍽️
