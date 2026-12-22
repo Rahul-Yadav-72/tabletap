@@ -25,3 +25,12 @@ management:
     web:
       exposure:
         include: health,info
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-ttl-minutes: 15
+    refresh-ttl-days: 7
+  seed:
+    enabled: false
+    password: ${SEED_PASSWORD:}
