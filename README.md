@@ -5,6 +5,8 @@
 
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-green)
+![React](https://img.shields.io/badge/React-19-61dafb)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-blue)
 ![Status](https://img.shields.io/badge/status-in%20development-yellow)
 
@@ -29,16 +31,37 @@ It is built as a **multi-tenant SaaS**, so many restaurants and branches can sha
 
 ## 🛠️ Tech Stack
 
-| Layer         | Technology                                               |
-| :------------ | :------------------------------------------------------- |
-| **Backend**   | Java 21, Spring Boot 4, Spring Security, Spring Data JPA |
-| **Auth**      | JWT (access + refresh tokens), BCrypt                    |
-| **Database**  | PostgreSQL 18, Flyway migrations                         |
-| **API Docs**  | springdoc OpenAPI (Swagger UI)                           |
-| **Frontend**  | React, Vite, TypeScript, Tailwind CSS (planned)          |
-| **Real-time** | WebSocket (STOMP) (planned)                              |
-| **Payments**  | Razorpay test mode (planned)                             |
-| **DevOps**    | Docker, GitHub Actions, Vercel, Render, Neon (planned)   |
+| Layer         | Technology                                                    |
+| :------------ | :------------------------------------------------------------ |
+| **Backend**   | Java 21, Spring Boot 4, Spring Security, Spring Data JPA      |
+| **Auth**      | JWT (access + refresh tokens), BCrypt                         |
+| **Database**  | PostgreSQL 18, Flyway migrations                              |
+| **API Docs**  | springdoc OpenAPI (Swagger UI)                                |
+| **Frontend**  | React, Vite, TypeScript, Tailwind CSS v4, React Router, Axios |
+| **Real-time** | WebSocket (STOMP) (planned)                                   |
+| **Payments**  | Razorpay test mode (planned)                                  |
+| **DevOps**    | Docker, GitHub Actions, Vercel, Render, Neon (planned)        |
+
+---
+
+## 📂 Project Structure
+
+```
+tabletap/
+├── tabletap-backend/     Spring Boot API (Java 21)
+│   └── src/main/java/com/tabletap/
+│       ├── auth/         login, refresh, logout
+│       ├── user/         user entity and roles
+│       ├── security/     JWT service and request filter
+│       └── common/       config, exceptions, shared DTOs
+└── tabletap-frontend/    React app (Vite + TypeScript)
+    └── src/
+        ├── api/          axios client with silent token refresh
+        ├── auth/         auth context, protected routes
+        ├── config/       role-based navigation
+        ├── layouts/      app shell (sidebar + header)
+        └── pages/        login, dashboard, unauthorized
+```
 
 ---
 
@@ -48,6 +71,7 @@ It is built as a **multi-tenant SaaS**, so many restaurants and branches can sha
 
 - Java JDK 21
 - PostgreSQL 18
+- Node.js 20 or newer
 - Git
 
 ### 1. Clone the repository
@@ -66,7 +90,7 @@ CREATE USER tabletap_user WITH PASSWORD 'your_db_password';
 CREATE DATABASE tabletap OWNER tabletap_user;
 ```
 
-### 3. Create the local config file
+### 3. Create the backend local config
 
 Create `tabletap-backend/src/main/resources/application-local.yml`.
 This file is git-ignored, so your secrets never reach GitHub.
@@ -84,8 +108,7 @@ app:
     password: "choose-a-demo-password"
 ```
 
-With `seed.enabled: true`, two demo users are created on startup:
-`admin@tabletap.com` (SUPER_ADMIN) and `customer@demo.com` (CUSTOMER).
+With `seed.enabled: true`, one demo user per role is created on startup (see **Demo accounts**).
 
 ### 4. Run the backend
 
@@ -96,9 +119,42 @@ cd tabletap-backend
 .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
 ```
 
-### 5. Open the API docs
+API docs: http://localhost:8080/swagger-ui.html
 
-http://localhost:8080/swagger-ui.html
+### 5. Run the frontend
+
+In a second terminal:
+
+```powershell
+cd tabletap-frontend
+npm install
+Copy-Item .env.example .env.local
+```
+
+Open `.env.local` and set `VITE_DEMO_PASSWORD` to the same value as `seed.password` above. Then:
+
+```powershell
+npm run dev
+```
+
+Open http://localhost:5173
+
+---
+
+## 👥 Demo accounts
+
+All demo accounts share the password you set in `seed.password`.
+
+| Role        | Email                | Lands on    |
+| :---------- | :------------------- | :---------- |
+| Super Admin | `admin@tabletap.com` | `/admin`    |
+| Owner       | `owner@demo.com`     | `/owner`    |
+| Kitchen     | `kitchen@demo.com`   | `/kitchen`  |
+| Waiter      | `waiter@demo.com`    | `/waiter`   |
+| Cashier     | `cashier@demo.com`   | `/cashier`  |
+| Customer    | `customer@demo.com`  | `/customer` |
+
+The login page has one-click buttons that fill these in.
 
 ---
 
@@ -139,12 +195,38 @@ http://localhost:8080/swagger-ui.html
 - Sixth wrong attempt returns 429 (account locked)
 - Reusing an old refresh token returns 401 (rotation)
 
+### Day 3: React frontend and role-based UI
+
+- [x] React + Vite + TypeScript + Tailwind CSS v4 project (`tabletap-frontend`)
+- [x] Axios client that attaches the JWT and silently refreshes it on 401, with one shared refresh call for parallel requests
+- [x] Auth context, login page with demo-account shortcuts, logout
+- [x] Protected routes with role checks, and a different sidebar for each of the 6 roles
+- [x] "Access denied" page for users who open a page their role cannot use
+- [x] CORS configuration driven by an environment variable (`CORS_ORIGINS`)
+- [x] Demo users for every role
+
+#### 🧪 Tested Scenarios
+
+- Unauthenticated visit to any page redirects to `/login`
+- Super Admin can call the admin-only API (200); Customer gets 403 from the backend
+- Customer opening `/admin` is redirected to the access-denied page
+- Page refresh keeps the user signed in
+- Expired access token is refreshed silently and the original request is retried
+
+---
+
+## ⚠️ Known limitations
+
+- Tokens are kept in `localStorage` for simplicity, which is exposed to XSS. Before production, the refresh token will move to an `httpOnly` cookie.
+- Mobile layout for staff dashboards is minimal; the customer ordering screens will be mobile-first.
+- Payments will run in Razorpay **test mode** only.
+
 ---
 
 ## 🗺️ Roadmap
 
 - [x] User authentication and authorization
-- [ ] Frontend: React login and role-based layout
+- [x] Frontend: React login and role-based layout
 - [ ] Restaurant and branch management
 - [ ] QR code and table management
 - [ ] Menu management
