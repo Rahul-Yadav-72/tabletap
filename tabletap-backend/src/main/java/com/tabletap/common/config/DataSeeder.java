@@ -28,6 +28,10 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) {
         createIfMissing("admin@tabletap.com", "Platform Admin", Role.SUPER_ADMIN);
+        createIfMissing("owner@demo.com", "Demo Owner", Role.OWNER);
+        createIfMissing("kitchen@demo.com", "Demo Chef", Role.KITCHEN);
+        createIfMissing("waiter@demo.com", "Demo Waiter", Role.WAITER);
+        createIfMissing("cashier@demo.com", "Demo Cashier", Role.CASHIER);
         createIfMissing("customer@demo.com", "Demo Customer", Role.CUSTOMER);
     }
 
