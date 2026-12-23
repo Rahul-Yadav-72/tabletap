@@ -1,8 +1,38 @@
+# ---------- Secrets (NEVER commit) ----------
+.env
+.env.*
+!.env.example
+application-local.yml
+application-secret*.yml
+*.pem
+*.key
+*.p12
+*.jks
+
+# ---------- Java / Maven ----------
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# ---------- Node / Vite ----------
 node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- IDE and editor ----------
 .idea/
 *.iml
-.env
-application-local.yml
-target/
-dist/
-*.log
+.vscode/
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
