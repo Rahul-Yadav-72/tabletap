@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
@@ -8,6 +9,7 @@ import { roleHome } from '../config/navigation'
 const demoUsers = [
   { label: 'Super Admin', email: 'admin@tabletap.com' },
   { label: 'Owner', email: 'owner@demo.com' },
+  { label: 'Owner 2', email: 'owner2@demo.com' },
   { label: 'Kitchen', email: 'kitchen@demo.com' },
   { label: 'Waiter', email: 'waiter@demo.com' },
   { label: 'Cashier', email: 'cashier@demo.com' },
@@ -32,12 +34,16 @@ export default function LoginPage() {
     e.preventDefault()
     setError('')
     setSubmitting(true)
+
     try {
       const loggedIn = await login(email.trim(), password)
       navigate(roleHome[loggedIn.role], { replace: true })
     } catch (err) {
       if (isAxiosError<{ message?: string }>(err)) {
-        setError(err.response?.data?.message ?? 'Cannot reach the server. Is the backend running?')
+        setError(
+          err.response?.data?.message ??
+            'Cannot reach the server. Is the backend running?',
+        )
       } else {
         setError('Something went wrong. Please try again.')
       }
@@ -57,13 +63,18 @@ export default function LoginPage() {
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
         <div className="mb-6 text-center">
           <div className="text-4xl">🍽️</div>
-          <h1 className="mt-2 text-2xl font-bold text-slate-800">TableTap</h1>
+          <h1 className="mt-2 text-2xl font-bold text-slate-800">
+            TableTap
+          </h1>
           <p className="text-sm text-slate-500">Scan. Order. Enjoy.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">
+            <label
+              htmlFor="email"
+              className="mb-1 block text-sm font-medium text-slate-700"
+            >
               Email
             </label>
             <input
@@ -76,8 +87,12 @@ export default function LoginPage() {
               placeholder="you@restaurant.com"
             />
           </div>
+
           <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">
+            <label
+              htmlFor="password"
+              className="mb-1 block text-sm font-medium text-slate-700"
+            >
               Password
             </label>
             <input
@@ -92,7 +107,10 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            <div
+              role="alert"
+              className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+            >
               {error}
             </div>
           )}
@@ -110,6 +128,7 @@ export default function LoginPage() {
           <p className="mb-2 text-center text-xs font-medium uppercase tracking-wide text-slate-400">
             Demo accounts (click to fill)
           </p>
+
           <div className="flex flex-wrap justify-center gap-2">
             {demoUsers.map((d) => (
               <button
