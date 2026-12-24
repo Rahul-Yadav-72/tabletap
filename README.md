@@ -205,6 +205,28 @@ The login page has one-click buttons that fill these in.
 - [x] CORS configuration driven by an environment variable (`CORS_ORIGINS`)
 - [x] Demo users for every role
 
+### Day 4: Multi-tenancy, branches, tables and QR codes
+
+- [x] `branches` and `restaurant_tables` tables (Flyway V3), with unique constraints per branch
+- [x] **Tenant isolation**: the restaurant is derived from the logged-in user in the database, never from the request. Every repository query is scoped by `restaurant_id`, and another tenant's data returns 404
+- [x] Super Admin onboards a restaurant, its owner account and a default branch in one transaction
+- [x] Owner manages branches and tables
+- [x] QR codes generated with ZXing. The QR holds a random token (not the table id), can be regenerated to invalidate a printed code, and tables are deactivated rather than deleted
+- [x] Public endpoint resolves a scanned QR to restaurant, branch and table
+- [x] Frontend pages: restaurants (admin), branches, tables with QR dialog (owner), table landing page (customer)
+
+#### Day 4 API
+
+| Method | Endpoint | Access |
+| :---: | :--- | :--- |
+| `GET`, `POST` | `/api/admin/restaurants` | SUPER_ADMIN |
+| `GET`, `POST` | `/api/owner/branches` | OWNER |
+| `GET`, `POST` | `/api/owner/tables` | OWNER |
+| `PATCH` | `/api/owner/tables/{id}/active` | OWNER |
+| `POST` | `/api/owner/tables/{id}/regenerate-qr` | OWNER |
+| `GET` | `/api/owner/tables/{id}/qr` | OWNER (PNG) |
+| `GET` | `/api/public/tables/{token}` | Public |
+
 #### 🧪 Tested Scenarios
 
 - Unauthenticated visit to any page redirects to `/login`
@@ -227,8 +249,8 @@ The login page has one-click buttons that fill these in.
 
 - [x] User authentication and authorization
 - [x] Frontend: React login and role-based layout
-- [ ] Restaurant and branch management
-- [ ] QR code and table management
+- [x] Restaurant and branch management
+- [x] QR code and table management
 - [ ] Menu management
 - [ ] Online food ordering
 - [ ] Payment integration (Razorpay test mode)
