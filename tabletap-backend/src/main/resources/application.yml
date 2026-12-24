@@ -26,11 +26,15 @@ management:
       exposure:
         include: health,info
 
+
 app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
   jwt:
     secret: ${JWT_SECRET:}
     access-ttl-minutes: 15
     refresh-ttl-days: 7
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
   seed:
     enabled: false
     password: ${SEED_PASSWORD:}
