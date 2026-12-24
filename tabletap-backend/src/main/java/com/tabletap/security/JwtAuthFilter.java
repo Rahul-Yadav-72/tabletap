@@ -1,5 +1,6 @@
 package com.tabletap.security;
 
+import com.tabletap.user.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -30,10 +31,17 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         if (header != null && header.startsWith("Bearer ")) {
             try {
                 Claims claims = jwtService.parse(header.substring(7));
-                String role = claims.get("role", String.class);
+                Number uid = claims.get("uid", Number.class);
+                String roleName = claims.get("role", String.class);
+                if (uid == null || roleName == null) {
+                    throw new IllegalArgumentException("Incomplete token");
+                }
+                Role role = Role.valueOf(roleName);
+                AuthUser principal = new AuthUser(uid.longValue(), claims.getSubject(), role);
+
                 var auth = new UsernamePasswordAuthenticationToken(
-                        claims.getSubject(), null,
-                        List.of(new SimpleGrantedAuthority("ROLE_" + role)));
+                        principal, null,
+                        List.of(new SimpleGrantedAuthority("ROLE_" + role.name())));
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } catch (JwtException | IllegalArgumentException ex) {
                 SecurityContextHolder.clearContext();
