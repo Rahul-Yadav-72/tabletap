@@ -38,6 +38,7 @@ export const navByRole: Record<Role, NavItem[]> = {
     { label: "Menu", soon: "Day 5" },
     { label: "Orders", soon: "Day 6" },
     { label: "Reports", soon: "Day 9" },
+    { label: 'Menu', path: '/owner/menu' },
   ],
 
   KITCHEN: [

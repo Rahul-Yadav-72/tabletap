@@ -1,6 +1,14 @@
 import type { AxiosResponse } from 'axios'
 import type { ApiResponse } from '../types/auth'
 import type {
+  CategoryPayload,
+  MenuCategory,
+  MenuItem,
+  MenuItemPayload,
+  PublicMenu,
+  UploadSignature,
+} from '../types/menu'
+import type {
   Branch,
   BranchPayload,
   CreateRestaurantPayload,
@@ -51,7 +59,37 @@ export const ownerApi = {
   },
 }
 
+export const menuApi = {
+  listCategories: () =>
+    unwrap(api.get<ApiResponse<MenuCategory[]>>('/api/owner/menu/categories')),
+  createCategory: (payload: CategoryPayload) =>
+    unwrap(api.post<ApiResponse<MenuCategory>>('/api/owner/menu/categories', payload)),
+  setCategoryActive: (id: number, active: boolean) =>
+    unwrap(
+      api.patch<ApiResponse<MenuCategory>>(`/api/owner/menu/categories/${id}/active`, { active }),
+    ),
+
+  listItems: () => unwrap(api.get<ApiResponse<MenuItem[]>>('/api/owner/menu/items')),
+  createItem: (payload: MenuItemPayload) =>
+    unwrap(api.post<ApiResponse<MenuItem>>('/api/owner/menu/items', payload)),
+  updateItem: (id: number, payload: MenuItemPayload) =>
+    unwrap(api.put<ApiResponse<MenuItem>>(`/api/owner/menu/items/${id}`, payload)),
+  setItemAvailable: (id: number, available: boolean) =>
+    unwrap(
+      api.patch<ApiResponse<MenuItem>>(`/api/owner/menu/items/${id}/available`, { available }),
+    ),
+  archiveItem: (id: number) =>
+    unwrap(api.delete<ApiResponse<null>>(`/api/owner/menu/items/${id}`)),
+}
+
+export const uploadApi = {
+  getSignature: () =>
+    unwrap(api.post<ApiResponse<UploadSignature>>('/api/owner/uploads/signature')),
+}
+
 export const publicApi = {
   getTableInfo: (token: string) =>
     unwrap(api.get<ApiResponse<PublicTableInfo>>(`/api/public/tables/${token}`)),
+  getMenu: (token: string) =>
+    unwrap(api.get<ApiResponse<PublicMenu>>(`/api/public/menu/${token}`)),
 }

@@ -11,6 +11,7 @@ import RestaurantsPage from './pages/admin/RestaurantsPage'
 import BranchesPage from './pages/owner/BranchesPage'
 import TablesPage from './pages/owner/TablesPage'
 import type { Role } from './types/auth'
+import MenuPage from './pages/owner/MenuPage'
 
 function HomeRedirect() {
   const { user } = useAuth()
@@ -43,6 +44,7 @@ export default function App() {
           <Route element={<ProtectedRoute allowedRoles={['OWNER']} />}>
             <Route path="/owner/branches" element={<BranchesPage />} />
             <Route path="/owner/tables" element={<TablesPage />} />
+            <Route path="/owner/menu" element={<MenuPage />} />
           </Route>
         </Route>
       </Route>
