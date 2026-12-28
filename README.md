@@ -245,6 +245,31 @@ The login page has one-click buttons that fill these in.
 
 ---
 
+### Day 5: Menu management and image upload
+
+- [x] `menu_categories` and `menu_items` tables (Flyway V4). Prices are `NUMERIC(10,2)` / `BigDecimal`, never floating point
+- [x] Owner CRUD for categories and items, all scoped to the owner's restaurant (other tenants get 404)
+- [x] "Sold out" toggle (`available`) separate from archiving (`active`), so old orders can keep referring to an item
+- [x] Partial unique index: an item name is unique per category among non-archived items
+- [x] **Signed direct upload to Cloudinary**: the server only signs `folder + timestamp`, the browser uploads straight to Cloudinary, and the API secret never leaves the server. The folder is `tabletap/restaurant-{id}`, so tenants cannot write into each other's folders
+- [x] Public menu endpoint behind the table QR token, returning only what a customer needs
+- [x] Mobile-first customer menu page with veg / non-veg marks and sold-out state
+- [x] Demo menu seeded for Demo Bistro
+
+#### Day 5 API
+
+| Method | Endpoint | Access |
+| :---: | :--- | :--- |
+| `GET`, `POST`, `PUT` | `/api/owner/menu/categories` | OWNER |
+| `PATCH` | `/api/owner/menu/categories/{id}/active` | OWNER |
+| `GET`, `POST` | `/api/owner/menu/items` | OWNER |
+| `PUT`, `DELETE` | `/api/owner/menu/items/{id}` | OWNER (delete archives) |
+| `PATCH` | `/api/owner/menu/items/{id}/available` | OWNER |
+| `POST` | `/api/owner/uploads/signature` | OWNER |
+| `GET` | `/api/public/menu/{token}` | Public |
+
+> **Known limitation:** one menu per restaurant, shared by all branches. Branch-wise menus and pricing are on the roadmap.
+
 ## 🗺️ Roadmap
 
 - [x] User authentication and authorization
